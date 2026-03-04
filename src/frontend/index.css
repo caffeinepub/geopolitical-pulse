@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/assets/fonts/CrimsonPro-VariableFont_wght.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design Tokens ──────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Light mode — clean editorial white */
+    --background: 0.98 0.002 85;
+    --foreground: 0.12 0.01 260;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.01 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.01 260;
+
+    /* Ink black for primary actions */
+    --primary: 0.14 0.015 260;
+    --primary-foreground: 0.98 0.002 85;
+
+    /* Warm off-white for secondary */
+    --secondary: 0.96 0.003 85;
+    --secondary-foreground: 0.14 0.015 260;
+
+    /* Muted surfaces */
+    --muted: 0.95 0.004 85;
+    --muted-foreground: 0.48 0.012 260;
+
+    /* Crimson accent — sharp editorial red */
+    --accent: 0.52 0.22 27;
+    --accent-foreground: 0.98 0.002 85;
+
+    /* Destructive */
+    --destructive: 0.52 0.22 27;
+    --destructive-foreground: 0.98 0.002 85;
+
+    /* Borders */
+    --border: 0.88 0.005 260;
+    --input: 0.88 0.005 260;
+    --ring: 0.52 0.22 27;
+
+    /* Charts */
+    --chart-1: 0.52 0.22 27;
+    --chart-2: 0.42 0.08 250;
+    --chart-3: 0.65 0.14 160;
+    --chart-4: 0.72 0.16 65;
+    --chart-5: 0.62 0.12 300;
+
+    /* Sidebar – dark navy */
+    --sidebar: 0.14 0.04 255;
+    --sidebar-foreground: 0.95 0.003 85;
+    --sidebar-primary: 0.52 0.22 27;
+    --sidebar-primary-foreground: 0.98 0.002 85;
+    --sidebar-accent: 0.22 0.04 255;
+    --sidebar-accent-foreground: 0.95 0.003 85;
+    --sidebar-border: 0.24 0.04 255;
+    --sidebar-ring: 0.52 0.22 27;
+  }
+
+  .dark {
+    --background: 0.1 0.015 255;
+    --foreground: 0.95 0.003 85;
+    --card: 0.15 0.02 255;
+    --card-foreground: 0.95 0.003 85;
+    --popover: 0.18 0.025 255;
+    --popover-foreground: 0.95 0.003 85;
+    --primary: 0.95 0.003 85;
+    --primary-foreground: 0.14 0.015 260;
+    --secondary: 0.22 0.03 255;
+    --secondary-foreground: 0.95 0.003 85;
+    --muted: 0.22 0.025 255;
+    --muted-foreground: 0.65 0.012 260;
+    --accent: 0.58 0.22 27;
+    --accent-foreground: 0.98 0.002 85;
+    --destructive: 0.6 0.22 27;
+    --destructive-foreground: 0.98 0.002 85;
+    --border: 0.25 0.025 255;
+    --input: 0.25 0.025 255;
+    --ring: 0.58 0.22 27;
+    --chart-1: 0.65 0.22 27;
+    --chart-2: 0.55 0.12 250;
+    --chart-3: 0.72 0.14 160;
+    --chart-4: 0.78 0.16 65;
+    --chart-5: 0.68 0.12 300;
+    --sidebar: 0.1 0.02 255;
+    --sidebar-foreground: 0.92 0.005 85;
+    --sidebar-primary: 0.58 0.22 27;
+    --sidebar-primary-foreground: 0.98 0.002 85;
+    --sidebar-accent: 0.18 0.025 255;
+    --sidebar-accent-foreground: 0.92 0.005 85;
+    --sidebar-border: 0.22 0.025 255;
+    --sidebar-ring: 0.58 0.22 27;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+}
+
+/* ── Utility ─────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .font-ui {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  .font-serif-body {
+    font-family: "Crimson Pro", Georgia, serif;
+  }
+
+  /* Marquee animation for breaking news ticker */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  /* Fade-in up */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out both;
+  }
+
+  /* Pulse dot */
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+  .animate-pulse-dot {
+    animation: pulseDot 1.5s ease-in-out infinite;
+  }
+}
